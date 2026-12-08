@@ -56,6 +56,11 @@ One build serves every IB. Everything that differs per IB lives in `ib.json`, wh
 | `offer.minDeposit`, `offer.start`, `offer.deadline` | Shown in the offer card, terms and FAQ. Dates are free text (Jalali) |
 | `offer.cards` | The offer cards in `both` mode, in priority order. Each needs `tag`, `title`, `body`, `cta`; `**…**` in `body` is bold |
 | `offer.termsTitle`, `offer.terms` | Heading and paragraphs of the terms section (bonus and `both` modes). Left out: a default built from `start`/`deadline` |
+| `website` | The IB's own site (`https://…`), shown next to Telegram/Instagram |
+| `stepsTitle`, `steps` | Heading and the three steps (`title`, `body`) of "how to start" |
+| `highlight` | Optional bonus section after the steps: `title`, `body`, `facts` (`label`, `value`; 2–3 of them), `cta`. Left out: no section |
+| `whyTitle`, `why` | Heading and the six "why Wingo" tiles (`title`, `body`), in page order. A `null` entry keeps that tile's built-in text |
+| `faqs` | The whole FAQ list (`q`, `a`). Replaces the built-in questions and `offer.faqs` |
 | `offer.faqs` | IB-specific questions (`q`, `a`), shown after the first FAQ. In `a` (and in `terms` and card `body`), `**…**` is bold and `[text](https://…)` is a link |
 
 Any field can be left out; the page then uses the value built into `src/config/ib.ts`. A value that isn't valid (an unknown account, a colour the browser can't read, a panel link that isn't `https://`) is ignored the same way. If the file is missing or isn't valid JSON, the page still loads with the built-in values and logs a warning in the browser console.
@@ -73,6 +78,16 @@ This crops to the hero's 4:5 frame (keeping the face), resizes to 840×1050 and 
 The page fetches `ib.json` fresh on every visit, bypassing the browser and CDN caches, so an edit shows on the next page load.
 
 The Wingo logo, account icons and colours, legal text and Wingo links are the same for every IB and are not in `ib.json`.
+
+## One page per IB (`npm run build:ib`)
+
+For an IB that gets its own standalone page (on a subdomain or in a subdirectory of any site), keep their files in `ibs/<slug>/` (`ib.json` plus photo/logo) and run:
+
+```bash
+npm run build:ib -- mahyad-kaviani   # -> builds/mahyad-kaviani/
+```
+
+The output is one `index.html` with one JS and one CSS file, the shared fonts and Wingo images, and the IB's own files. All URLs are relative and there are no extra routes: every address shows the offer set by `offer.mode` in `ib.json`. Upload the folder's contents as is. When it lives in a subdirectory, open it with the trailing slash (`/mahyad-kaviani/`); most servers redirect to that by themselves. `builds/` is not committed.
 
 ## Pages
 

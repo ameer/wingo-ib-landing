@@ -32,11 +32,16 @@ export const ib = {
   panelUrl: 'https://clientx.wingomarkets.com/links/go/1771', // this IB's approved ClientX link
   telegram: null as string | null, // username without @; null hides the Telegram links
   instagram: null as string | null, // username without @; null hides the Instagram links
+  website: null as string | null, // https:// URL of the IB's own site; null hides it
 }
 
 /** One card in `both` mode. `**…**` in `body` renders bold. */
 export type OfferCard = { tag: string; title: string; body: string; cta: string }
 export type Faq = { q: string; a: string }
+export type Step = { title: string; body: string }
+export type Fact = { label: string; value: string }
+/** Title + body pair, used for the six "why Wingo" tiles (in page order). */
+export type Blurb = { title: string; body: string }
 
 export const offer = {
   mode: 'both' as OfferMode, // offer type shown at /
@@ -49,6 +54,17 @@ export const offer = {
   termsTitle: null as string | null,
   terms: null as string[] | null, // paragraphs of the terms section; `**…**` = bold
   faqs: [] as Faq[], // IB-specific questions, shown after the first FAQ
+}
+
+/** Optional per-IB copy for the sections after the offer. null = defaults in src/content.ts / the section. */
+export const copy = {
+  stepsTitle: null as string | null,
+  steps: null as Step[] | null, // exactly the steps shown, in order (3 expected)
+  /** Extra bonus section between the steps and "why Wingo"; null hides it. */
+  highlight: null as { title: string; body: string; facts: Fact[]; cta: string } | null,
+  whyTitle: null as string | null,
+  why: null as (Blurb | null)[] | null, // tiles in page order; a missing/null entry keeps that tile's default
+  faqs: null as Faq[] | null, // replaces the whole FAQ list (offer.faqs is then ignored)
 }
 
 /** Page colour. `brand` drives buttons, highlights and the globe; `brandInk` is text placed on it. */

@@ -1,6 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { ArrowUpLeft, Copy, Globe, Headset, Layers, Wallet, Zap } from 'lucide-react'
-import { ACCOUNTS, ACCOUNT_KEYS, asset, wingoLinks } from '../../config/ib'
+import { ACCOUNTS, ACCOUNT_KEYS, asset, wingoLinks, type Blurb } from '../../config/ib'
+import { Rich } from '../shared'
+
+/** Per-IB text from ib.json `why`; null keeps the tile's built-in text. */
+type T = { t?: Blurb | null }
 
 const tile = 'spot group relative overflow-hidden rounded-3xl bg-paper p-6 ring-1 ring-line-soft transition-shadow duration-500 hover:shadow-[0_30px_60px_-40px_color-mix(in_oklab,var(--color-brand)_60%,transparent)] @3xl:p-7'
 const brandSpot = { '--spot': 'var(--color-brand)' } as CSSProperties
@@ -23,12 +27,12 @@ function Tile({ icon, title, body, art, className = '', ...rest }: {
   )
 }
 
-export function AccountsTile() {
+export function AccountsTile({ t }: T) {
   return (
     <Tile
       icon={<Layers className="size-5" strokeWidth={1.8} />}
-      title="حساب متناسب با سبک ترید"
-      body="شرایط حساب‌های Starter، ECN، Pro و GoldFlex را بر اساس استراتژی و بازار موردنظر خود مقایسه کنید."
+      title={t?.title ?? "حساب متناسب با سبک ترید"}
+      body={t ? <Rich text={t.body} /> : "شرایط حساب‌های Starter، ECN، Pro و GoldFlex را بر اساس استراتژی و بازار موردنظر خود مقایسه کنید."}
       art={
         <div className="flex h-full flex-wrap content-end items-end gap-2">
           {ACCOUNT_KEYS.map((k) => {
@@ -56,13 +60,13 @@ const CANDLES: [number, number, number, boolean][] = [
   [78, 40, 36, true], [72, 28, 44, false], [88, 44, 44, true], [96, 38, 58, true],
 ]
 
-export function MarketsTile() {
+export function MarketsTile({ t }: T) {
   return (
     <Tile
       data-markets
       icon={<Globe className="size-5" strokeWidth={1.8} />}
-      title="دسترسی به بازارهای جهانی"
-      body="از طریق متاتریدر ۵ به بازارهایی مانند فارکس، طلا و شاخص‌ها دسترسی داشته باشید."
+      title={t?.title ?? "دسترسی به بازارهای جهانی"}
+      body={t ? <Rich text={t.body} /> : "از طریق متاتریدر ۵ به بازارهایی مانند فارکس، طلا و شاخص‌ها دسترسی داشته باشید."}
       art={
         <>
           <div className="earth pointer-events-none absolute top-0 left-1/2 w-[85%] -translate-x-1/2 opacity-60" />
@@ -87,12 +91,12 @@ export function MarketsTile() {
   )
 }
 
-export function SocialTile() {
+export function SocialTile({ t }: T) {
   return (
     <Tile
       icon={<Copy className="size-5" strokeWidth={1.8} />}
-      title="سوشال تریدینگ"
-      body="سابقه و عملکرد ارائه‌دهندگان استراتژی را بررسی کنید و در صورت انتخاب، معاملات آن‌ها را در حساب خود کپی کنید."
+      title={t?.title ?? "سوشال تریدینگ"}
+      body={t ? <Rich text={t.body} /> : "سابقه و عملکرد ارائه‌دهندگان استراتژی را بررسی کنید و در صورت انتخاب، معاملات آن‌ها را در حساب خود کپی کنید."}
       art={
         /* Decorative equity curve, not real data */
         <svg viewBox="0 0 240 60" className="absolute inset-x-0 bottom-0 h-20 w-full" preserveAspectRatio="none">
@@ -110,12 +114,12 @@ export function SocialTile() {
   )
 }
 
-export function RialTile() {
+export function RialTile({ t }: T) {
   return (
     <Tile
       icon={<Wallet className="size-5" strokeWidth={1.8} />}
-      title="واریز و برداشت ریالی"
-      body="حساب را با کارت بانکی شارژ کنید و برداشت ریالی را از پنل درخواست دهید."
+      title={t?.title ?? "واریز و برداشت ریالی"}
+      body={t ? <Rich text={t.body} /> : "حساب را با کارت بانکی شارژ کنید و برداشت ریالی را از پنل درخواست دهید."}
       art={
         /* Decorative bank card with the rial mark */
         <>
@@ -132,12 +136,12 @@ export function RialTile() {
   )
 }
 
-export function SupportTile() {
+export function SupportTile({ t }: T) {
   return (
     <Tile
       icon={<Headset className="size-5" strokeWidth={1.8} />}
-      title="پشتیبانی فارسی"
-      body="برای ثبت‌نام و استفاده از پنل به زبان فارسی راهنمایی بگیرید."
+      title={t?.title ?? "پشتیبانی فارسی"}
+      body={t ? <Rich text={t.body} /> : "برای ثبت‌نام و استفاده از پنل به زبان فارسی راهنمایی بگیرید."}
       art={
         /* Abstract chat: bubble shapes only, no invented messages */
         <div className="flex h-full flex-col justify-end gap-2">
@@ -153,13 +157,13 @@ export function SupportTile() {
   )
 }
 
-export function WithdrawTile() {
+export function WithdrawTile({ t }: T) {
   return (
     <Tile
       icon={<Zap className="size-5" strokeWidth={1.8} />}
       /* Title becomes «برداشت آنی» + method name once the eligible method is confirmed. */
-      title="برداشت سریع"
-      body={
+      title={t?.title ?? "برداشت سریع"}
+      body={t ? <Rich text={t.body} /> :
         <>
           زمان پردازش به روش برداشت انتخابی بستگی دارد.{' '}
           <a href={wingoLinks.withdrawals} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-bold text-brand-deep hover:text-brand">

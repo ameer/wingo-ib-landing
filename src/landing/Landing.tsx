@@ -6,6 +6,7 @@ import { setupPage } from '../motion/page'
 import { Faqs } from './sections/Faqs'
 import { Footer } from './sections/Footer'
 import { Header } from './sections/Header'
+import { Highlight } from './sections/Highlight'
 import { Hero } from './sections/Hero'
 import { Offer } from './sections/Offer'
 import { Offers } from './sections/Offers'
@@ -39,6 +40,7 @@ export function Landing({ mode, account }: Props) {
           : <Offer account={account} title={c.offerTitle} quote={c.offerQuote} facts={c.facts} cta={c.offerCta} />}
         <Terms title={c.termsTitle} body={c.termsBody} cta={c.termsCta} />
         <Steps title={c.stepsTitle} steps={c.steps} />
+        <Highlight />
         <WhyWingo />
         <Faqs items={c.faqs} />
       </main>

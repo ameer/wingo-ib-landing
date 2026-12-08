@@ -17,7 +17,7 @@ export function Footer() {
           <nav data-ft-col aria-label="راهنمای پیشنهاد">
             <h2 className="mb-4 font-bold text-snow">راهنمای پیشنهاد</h2>
             <ul className="space-y-2.5 text-sm">
-              <li><a className={ext} href="#why">معرفی وینگو مارکتس</a></li>
+              <li><a className={ext} href="#why">معرفی وینگو گروپ</a></li>
               <li><a className={ext} href="#terms">شرایط پیشنهاد</a></li>
               <li><a className={ext} href="#faq">سؤالات متداول</a></li>
             </ul>
@@ -29,7 +29,7 @@ export function Footer() {
                 {links.map(({ key, label, handle, href, Icon }) => (
                   <li key={key}>
                     <a className={`${ext} gap-2`} href={href} target="_blank" rel="noopener">
-                      <Icon className="size-4" /> {label} <span dir="ltr" className="text-snow/45">@{handle}</span>
+                      <Icon className="size-4" /> {label} <span dir="ltr" className="text-snow/45">{handle}</span>
                     </a>
                   </li>
                 ))}

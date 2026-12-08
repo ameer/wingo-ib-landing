@@ -1,7 +1,7 @@
 // Reads public/ib.json at startup and merges it over the defaults in ./ib.ts.
 // The file is fetched fresh every time (cache-busting query + no-store), so an edit
 // on the server shows on the next page load, past both browser and CDN caches.
-import { ACCOUNTS, OFFER_MODES, colors, ib, offer, type AccountKey, type Faq, type OfferCard, type OfferMode } from './ib'
+import { ACCOUNTS, OFFER_MODES, colors, copy, ib, offer, type AccountKey, type Blurb, type Fact, type Faq, type OfferCard, type OfferMode, type Step } from './ib'
 
 type Json = Record<string, unknown>
 
@@ -43,6 +43,7 @@ function apply(c: Json) {
     panelUrl: httpUrl(c.panelUrl),
     telegram: handle(c.telegram),
     instagram: handle(c.instagram),
+    website: c.website === null ? null : httpUrl(c.website),
   })
 
   const o = (c.offer ?? {}) as Json
@@ -60,6 +61,18 @@ function apply(c: Json) {
     faqs: records<Faq>(o.faqs, ['q', 'a']),
   })
 
+  const h = (c.highlight ?? {}) as Json
+  const hFacts = records<Fact>(h.facts, ['label', 'value'])
+  const why = Array.isArray(c.why) ? c.why.map((x) => records<Blurb>([x], ['title', 'body'])?.[0] ?? null) : undefined
+  pick(copy, {
+    stepsTitle: str(c.stepsTitle),
+    steps: records<Step>(c.steps, ['title', 'body']),
+    highlight: str(h.title) && hFacts ? { title: str(h.title)!, body: str(h.body) ?? '', facts: hFacts, cta: str(h.cta) ?? 'شروع کنید' } : undefined,
+    whyTitle: str(c.whyTitle),
+    why: why?.some(Boolean) ? why : undefined,
+    faqs: records<Faq>(c.faqs, ['q', 'a']),
+  })
+
   const k = (c.colors ?? {}) as Json
   pick(colors, { brand: color(k.brand), brandInk: color(k.brandInk) })
 }
@@ -69,5 +82,5 @@ function paint() {
   const s = document.documentElement.style
   s.setProperty('--ib-brand', colors.brand)
   s.setProperty('--color-brand-ink', colors.brandInk)
-  document.title = `${ib.name} · همکار وینگو مارکتس`
+  document.title = `${ib.name} · همکار وینگو گروپ`
 }

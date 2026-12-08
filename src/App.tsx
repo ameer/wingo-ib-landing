@@ -6,7 +6,10 @@ import { ACCOUNTS, offer, type AccountKey, type OfferMode } from './config/ib'
 //   /both                 -> bonus + PRO-account offers side by side
 //   /bonus/<account>      -> bonus offer   (starter | ecn | pro | goldflex)
 //   /account/<account>    -> specific-account offer
+// `npm run build:ib` sets VITE_SINGLE: one page, any address, so it works from a subdomain
+// or any subdirectory. offer.mode / offer.account in ib.json pick what it shows.
 function resolveRoute(): { mode: OfferMode; account: AccountKey } | null {
+  if (import.meta.env.VITE_SINGLE === '1') return { mode: offer.mode, account: offer.account }
   const base = import.meta.env.BASE_URL
   const path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname
   const [mode, acc, ...rest] = path.split('/').filter(Boolean)

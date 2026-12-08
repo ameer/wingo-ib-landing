@@ -22,9 +22,9 @@ export function Hero({ cta }: { cta: string }) {
             </a>
             <div className="flex flex-wrap gap-2">
               {socials().map(({ key, label, handle, href, Icon }) => (
-                <a key={key} href={href} target="_blank" rel="noopener" aria-label={`${label}: @${handle}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-paper px-4 text-sm font-bold text-ink-soft ring-1 ring-line-soft transition-colors hover:text-brand-deep hover:ring-brand/40">
+                <a key={key} href={href} target="_blank" rel="noopener" aria-label={`${label}: ${handle}`} className="inline-flex h-11 items-center gap-2 rounded-full bg-paper px-4 text-sm font-bold text-ink-soft ring-1 ring-line-soft transition-colors hover:text-brand-deep hover:ring-brand/40">
                   <Icon className="size-4 text-brand-deep" />
-                  <span dir="ltr">@{handle}</span>
+                  <span dir="ltr">{handle}</span>
                 </a>
               ))}
             </div>
